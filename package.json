@@ -1,6 +1,6 @@
 {
   "name": "tongyou-little-room",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "同游：一台只在本机运行的共享小屋，屋主与三位 AI 居民（DeepSeek、大肥鱼、千问）聊天、协作、共用长期记忆",
