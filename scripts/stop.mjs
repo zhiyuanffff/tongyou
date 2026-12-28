@@ -31,12 +31,13 @@ function commandLineOf(pid) {
   } catch { return ''; }
 }
 function looksLikeOurServer(pid, commandLine) {
-  if (!commandLine || !/(^|[\\/])server\.mjs(?:\s|$)/i.test(commandLine)) return false;
+  // Windows quotes paths containing spaces, so allow a closing quote after server.mjs.
+  if (!commandLine || !/(^|[\\/])server\.mjs["']?(?:\s|$)/i.test(commandLine)) return false;
   const normalized = commandLine.replaceAll('\\', '/').toLowerCase();
   const expected = path.join(ROOT, 'server.mjs').replaceAll('\\', '/').toLowerCase();
   if (normalized.includes(expected)) return true;
   // A server started manually as `node server.mjs` has a relative command line.
-  return /node(?:\.exe)?["']?\s+(?:\.\/)?server\.mjs(?:\s|$)/i.test(normalized);
+  return /node(?:\.exe)?["']?\s+(?:\.\/)?server\.mjs["']?(?:\s|$)/i.test(normalized);
 }
 function looksLikeOurMemory(pid, commandLine) {
   if (!commandLine) return false;

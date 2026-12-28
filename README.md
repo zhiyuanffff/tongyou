@@ -22,7 +22,7 @@
 
 不想装 Node.js、不想碰命令行，直接用现成的免安装包：
 
-1. 打开 **[Releases](https://github.com/zhiyuanffff/tongyou/releases/latest)**，下载文件名以 `-win-x64-portable.zip` 结尾的那个压缩包（例如 `TongYou-v1.0.1-win-x64-portable.zip`）。这是 Windows x64 免安装包，已内置 Node.js 26.15.1 LTS 运行时及其 `LICENSE`，不需要另装 Node.js。
+1. 打开 **[Releases](https://github.com/zhiyuanffff/tongyou/releases/latest)**，下载文件名以 `-win-x64-portable.zip` 结尾的那个压缩包（例如 `TongYou-v1.0.2-win-x64-portable.zip`）。这是 Windows x64 免安装包，已内置 Node.js 26.15.1 LTS 运行时及其 `LICENSE`，不需要另装 Node.js。
 2. 解压到任意目录（例如 `D:\TongYou`）。**不要直接在压缩包里双击运行。**
 3. 双击 `start-room.cmd`，浏览器会自动打开 <http://127.0.0.1:4788>。第一次运行时 Windows 可能弹出安全提醒：启动脚本没有代码签名，确认压缩包来自本仓库 Releases 即可。
 4. 不玩了双击 `stop-room.cmd`。聊天记录、记忆和配置都保存在同目录的 `data/` 里；升级或搬家前先熄灯，并保留 `data/`。

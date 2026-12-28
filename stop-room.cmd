@@ -14,5 +14,6 @@ if exist "%~dp0runtime\node.exe" (
   set "NODE_EXE=node"
 )
 "%NODE_EXE%" "%~dp0scripts\stop.mjs"
-if errorlevel 1 pause
-endlocal
+set "EXIT_CODE=%ERRORLEVEL%"
+if not "%EXIT_CODE%"=="0" pause
+endlocal & exit /b %EXIT_CODE%
