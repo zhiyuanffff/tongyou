@@ -19,6 +19,7 @@ api-token.txt
 
 # Local tooling and editor files
 node_modules/
+runtime/
 __pycache__/
 *.py[cod]
 .vscode/
@@ -27,3 +28,7 @@ __pycache__/
 Thumbs.db
 *.log
 *.pid
+
+# Release artifacts built locally or in CI
+/TongYou-*.zip
+/SHA256SUMS.txt

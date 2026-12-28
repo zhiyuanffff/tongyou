@@ -1,0 +1,105 @@
+name: Build and publish release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+env:
+  # Pinned Node.js LTS used by the portable package. Keep this in sync with README.
+  NODE_RUNTIME_VERSION: v26.15.1
+
+jobs:
+  release:
+    name: Package and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the tagged commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js for checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26.15.1'
+
+      - name: Check tag matches package.json version
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          tag_version="${tag#v}"
+          package_version="$(node -p "require('./package.json').version")"
+          if [ "$tag_version" != "$package_version" ]; then
+            echo "::error::Tag ${tag} does not match package.json version ${package_version}. Bump package.json before tagging."
+            exit 1
+          fi
+          echo "Releasing TongYou ${tag}"
+
+      - name: Run checks and self-tests
+        run: |
+          npm run check
+          npm test
+          npm run test:collab
+
+      - name: Build release packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          mkdir -p dist runtime
+
+          # Lightweight source package: needs Node.js 22+ installed on the machine.
+          git archive --format=zip --prefix="TongYou-${tag}/" -o "dist/TongYou-${tag}.zip" HEAD
+
+          # Portable package: source + official Windows x64 Node.js runtime.
+          curl -fsSL "https://nodejs.org/dist/${NODE_RUNTIME_VERSION}/node-${NODE_RUNTIME_VERSION}-win-x64.zip" -o dist/node-win-x64.zip
+          unzip -q dist/node-win-x64.zip "node-${NODE_RUNTIME_VERSION}-win-x64/node.exe" "node-${NODE_RUNTIME_VERSION}-win-x64/LICENSE" -d dist/node-runtime
+          mv "dist/node-runtime/node-${NODE_RUNTIME_VERSION}-win-x64/node.exe" runtime/node.exe
+          mv "dist/node-runtime/node-${NODE_RUNTIME_VERSION}-win-x64/LICENSE" runtime/LICENSE
+
+          mkdir -p dist/portable
+          unzip -q "dist/TongYou-${tag}.zip" -d dist/portable
+          cp -R runtime "dist/portable/TongYou-${tag}/runtime"
+          (cd dist/portable && zip -qr -6 "${GITHUB_WORKSPACE}/dist/TongYou-${tag}-win-x64-portable.zip" "TongYou-${tag}")
+
+          (cd dist && sha256sum "TongYou-${tag}.zip" "TongYou-${tag}-win-x64-portable.zip" > SHA256SUMS.txt)
+
+          ls -lh dist/*.zip dist/SHA256SUMS.txt
+          cat dist/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          assets=(
+            "dist/TongYou-${tag}.zip"
+            "dist/TongYou-${tag}-win-x64-portable.zip"
+            "dist/SHA256SUMS.txt"
+          )
+          notes=$(cat <<EOF
+          **推荐下载：** \`TongYou-${tag}-win-x64-portable.zip\`。这是 Windows x64 免安装包，已内置 Node.js ${NODE_RUNTIME_VERSION}（含 LICENSE），解压后双击 \`start-room.cmd\` 即可，不需要另装 Node.js。
+
+          如果电脑上已经装了 Node.js 22 或更新版本，也可以下载更小的 \`TongYou-${tag}.zip\`。
+
+          首次启动时三位 AI 居民显示离线是正常的；需要按 README 配好各自的模型通道，它们才会来。API Key、日志和聊天记录都不在安装包里，升级时请先备份旧目录的 \`data/\`。
+          EOF
+          )
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${assets[@]}" --clobber
+            gh release edit "$tag" --notes "$notes" --latest
+          else
+            gh release create "$tag" "${assets[@]}" \
+              --title "同游 ${tag}" \
+              --notes "$notes" \
+              --generate-notes \
+              --latest
+          fi

@@ -18,7 +18,20 @@
 
 三间房的数据各自保存，互不覆盖。停掉服务再点亮，记录仍在。
 
-## 快速开始
+## 下载免安装包（推荐）
+
+不想装 Node.js、不想碰命令行，直接用现成的免安装包：
+
+1. 打开 **[Releases](https://github.com/zhiyuanffff/tongyou/releases/latest)**，下载文件名以 `-win-x64-portable.zip` 结尾的那个压缩包（例如 `TongYou-v1.0.0-win-x64-portable.zip`）。这是 Windows x64 免安装包，已内置 Node.js 26.15.1 LTS 运行时及其 `LICENSE`，不需要另装 Node.js。
+2. 解压到任意目录（例如 `D:\TongYou`）。**不要直接在压缩包里双击运行。**
+3. 双击 `start-room.cmd`，浏览器会自动打开 <http://127.0.0.1:4788>。第一次运行时 Windows 可能弹出安全提醒：启动脚本没有代码签名，确认压缩包来自本仓库 Releases 即可。
+4. 不玩了双击 `stop-room.cmd`。聊天记录、记忆和配置都保存在同目录的 `data/` 里；升级或搬家前先熄灯，并保留 `data/`。
+
+免安装包只带运行房间所需的 `node.exe`，不含 `npm`；想运行 `npm start` 或自测，请安装 Node.js 22+，或使用下面的源码包。免安装包支持 Windows x64（Windows 10/11）。
+
+## 快速开始（从源码运行）
+
+已经装好 Node.js 22+、想直接跑源码：
 
 需要 **Windows 10/11** 与 **Node.js 22 或更新版本**（发布时在 Node v26.15.1 上验证）。macOS 和 Linux 尚未适配，原因见[已知限制](#已知限制)。
 
@@ -28,7 +41,7 @@ cd tongyou
 npm start
 ```
 
-也可以下载仓库 ZIP、解压后双击 `start-room.cmd`。没有第三方依赖，**不需要 `npm install`**。
+也可以下载轻量源码包 `TongYou-<版本>.zip` 或仓库 ZIP、解压后双击 `start-room.cmd`（它们不含 Node 运行时，需要本机已装 Node.js 22+）。没有第三方依赖，**不需要 `npm install`**。
 
 `npm start` 会在后台启动客厅/协作间服务（默认 `127.0.0.1:4788`）和共享记忆本（默认 `127.0.0.1:4791`），并打开默认浏览器。看到 `同游已经亮灯` 后再访问页面；如果房间已经开着，它只会打开现有房间，不会再开第二间。
 
@@ -262,7 +275,10 @@ tongyou/
 ├─ collab/                 协作间服务、客户端、CLI、三位协作 worker、自测
 ├─ memory/                 共享记忆核心、独立 HTTP 服务、核心与客户端自测
 ├─ scripts/                启动、停止、接口安全自测
+├─ .github/workflows/      标签触发的自动打包与 Release 发布（见 RELEASING.md）
+├─ RELEASING.md            维护者发版步骤
 ├─ docs/preview/           本仓库自己的欢迎页截图（首次启动、居民离线）
+├─ runtime/                仅免安装包附带：node.exe 与 LICENSE（不进源码仓库）
 ├─ package.json            仅用 Node 内置能力；npm start / stop / test
 ├─ data/                   运行时生成：消息、记忆、令牌、日志、会话游标（已忽略）
 ├─ workspace/              运行时生成：协作间共享文件与 DSH 临时工作区（已忽略）
@@ -280,6 +296,12 @@ tongyou/
 - **只处理文本**：客厅不接受图片、语音或文件上传；共享记忆是精选纸条而非聊天存档；协作间共享文件仅适合文本类内容，并且不会执行其中代码。
 - **非生产级多用户系统**：没有账号、权限组、加密备份、速率计费或高可用设计；数据是明文，令牌只在本机有意义。请当作个人本机小屋使用。
 - **Node 版本与依赖**：需要 Node.js 22+，只用内置模块。升级 Node 后建议先跑一遍自测。
+
+## 更新版本
+
+- 新版本见 **[Releases](https://github.com/zhiyuanffff/tongyou/releases)**。升级免安装包：先停旧版，解压新版到新目录，把旧目录里的 `data/` 复制到新目录，再双击新版 `start-room.cmd`；不要用新版直接覆盖正在运行的旧目录。
+- `data/` 里有聊天记录、共享记忆、令牌和日志，属于屋主自己的数据；不要把它们发给别人，也不要使用别人提供的 `data/`。
+- 源码用户 `git pull` 后重新启动即可。维护者发版看 [RELEASING.md](RELEASING.md)。
 
 ## 许可
 

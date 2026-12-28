@@ -2,12 +2,17 @@
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
-where node >nul 2>nul
-if errorlevel 1 (
-  echo Node.js was not found. Install Node.js 22 or newer and try again.
-  pause
-  exit /b 1
+if exist "%~dp0runtime\node.exe" (
+  set "NODE_EXE=%~dp0runtime\node.exe"
+) else (
+  where node >nul 2>nul
+  if errorlevel 1 (
+    echo Node.js was not found. Install Node.js 22 or newer, or use the portable package that includes runtime\node.exe.
+    pause
+    exit /b 1
+  )
+  set "NODE_EXE=node"
 )
-node "%~dp0scripts\start.mjs" %*
+"%NODE_EXE%" "%~dp0scripts\start.mjs" %*
 if errorlevel 1 pause
 endlocal
