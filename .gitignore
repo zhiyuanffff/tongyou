@@ -1,0 +1,29 @@
+# Runtime data: chat history, memory, logs, generated tokens, temporary test data
+/data*/
+/workspace*/
+/backups/
+/logs/
+
+# Credentials and local configuration
+.env
+.env.*
+.credentials*
+*.credentials.yaml
+secrets.json
+bridge-tokens.json
+tokens.json
+memory-bridge.json
+api-token.txt
+*.pem
+*.key
+
+# Local tooling and editor files
+node_modules/
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.pid

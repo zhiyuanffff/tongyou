@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17433e">
+  <meta name="memory-token" content="__MEMORY_TOKEN__">
+  <title>同游 · 共记｜我们的长期记忆本</title>
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="stylesheet" href="/memory.css">
+</head>
+<body>
+  <div class="page-grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="同游共记首页">
+      <img src="/icon.png" alt="" width="44" height="44">
+      <span class="brand-words"><strong>同游<span>·</span>共记</strong><small>SHARED MEMORY</small></span>
+    </a>
+    <nav class="topnav" aria-label="去别的房间">
+      <a href="http://127.0.0.1:4788/" target="_blank" rel="noopener">同游客厅 <span aria-hidden="true">↗</span></a>
+      <a href="http://127.0.0.1:4788/collab" target="_blank" rel="noopener">协作间 <span aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="top-status"><i id="statusDot" aria-hidden="true"></i><span id="statusText">正在翻开记忆本…</span></div>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> 同游 · 共记 <b>主人的共同记忆本</b></p>
+        <h1 id="heroTitle">重要的事，<br><em>四个人一起记得。</em></h1>
+        <p class="lede">给大肥鱼、DeepSeek、千问和主人共用的一本长期记忆。<br>客厅里说过的偏好、协同时约好的事、一起学到的教训，存成一句句清楚的小纸条，换个房间也接得住。</p>
+        <div class="hero-tags" aria-label="共享范围">
+          <span><i class="dot dot-amber"></i>DeepSeek</span><span><i class="dot dot-blue"></i>大肥鱼</span><span><i class="dot dot-violet"></i>千问</span><span><i class="dot dot-coral"></i>主人</span><span class="tag-shared">同一份记忆</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="note-card note-back"><span>约定</span>周五晚上，<br>一起看一部电影。</div>
+        <div class="note-card note-front"><span>偏好 · 示例</span>周末喜欢一起看一部老电影，<br>也喜欢把答应的事记下来。</div>
+        <div class="wax-seal"><img src="/icon.png" alt="" width="42" height="42"></div>
+        <p class="art-caption">不是聊天流水，是值得留下的事。</p>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="记忆本">
+      <aside class="side-column">
+        <article class="count-card">
+          <div class="count-head"><span>记到今天的</span><span class="count-mark">MEMORY</span></div>
+          <div class="count-number"><strong id="totalCount">—</strong><span>条长期记忆</span></div>
+          <p class="count-sub" id="countSub">正在读取…</p>
+          <div class="count-foot">
+            <div><strong id="coreCount">—</strong><span>始终带上</span></div>
+            <div><strong id="pinnedCount">—</strong><span>手工置顶</span></div>
+            <div><strong id="kindCount">—</strong><span>种记忆</span></div>
+          </div>
+        </article>
+
+        <button type="button" class="add-button" id="addBtn"><span aria-hidden="true">＋</span><span><strong>添一条记忆</strong><small>写下一件值得记得的事</small></span><i aria-hidden="true">→</i></button>
+
+        <div class="guide-card">
+          <p class="mini-title">它会怎么被记住</p>
+          <ol class="guide-steps">
+            <li><span>01</span><div><strong>只留重要的</strong><p>普通寒暄、临时情绪不进这里。只有当主人明确让记，或一件事值得长期记住，才收成一条。</p></div></li>
+            <li><span>02</span><div><strong>存成一句事实</strong><p>来源、类型、重要度和标签一起存进本机。同一件事只留一个最新版本。</p></div></li>
+            <li><span>03</span><div><strong>下次自然想起</strong><p>你、大肥鱼和千问下一次说话前，记忆本会悄悄递上相关的几条、以及最重要的那几条。</p></div></li>
+          </ol>
+        </div>
+
+        <div class="privacy-note">
+          <span class="lock" aria-hidden="true">⌂</span>
+          <p><strong>只住在这台电脑</strong><br>每天 04:00 的短期上下文清理，不会清掉这本记忆。这里也只保存精选的事实，不是整段聊天记录。</p>
+        </div>
+      </aside>
+
+      <section class="notebook" aria-labelledby="listHeading">
+        <header class="notebook-head">
+          <div>
+            <p class="mini-title">翻一翻 · THE NOTEBOOK</p>
+            <h2 id="listHeading">记忆纸条</h2>
+          </div>
+          <div class="head-actions">
+            <button class="ghost-btn" id="refreshBtn" type="button" aria-label="刷新记忆本" title="刷新"><span aria-hidden="true">↻</span></button>
+            <button class="ghost-btn export-btn" id="exportBtn" type="button"><span aria-hidden="true">↓</span> 导出备份</button>
+          </div>
+        </header>
+
+        <div class="search-row">
+          <label class="search-box" for="searchInput">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="搜一搜：电影、称呼、约定、教训…" autocomplete="off">
+          </label>
+          <label class="source-select" for="sourceSelect"><span class="sr-only">按来源筛选</span>
+            <select id="sourceSelect"><option value="">所有来源</option><option value="qq">来自外部对话</option><option value="living">来自同游客厅</option><option value="collab">来自协作间</option><option value="manual">主人手记</option><option value="system">同游留下</option></select>
+          </label>
+        </div>
+        <div class="kind-row" id="kindFilters" role="group" aria-label="按类型筛选"></div>
+
+        <div class="list-meta">
+          <p id="listSummary" aria-live="polite">正在把纸条摊开…</p>
+          <button type="button" class="text-btn" id="clearFilterBtn" hidden>看全部</button>
+        </div>
+
+        <div class="memory-list" id="memoryList" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-mark" aria-hidden="true">✎</div>
+          <h3 id="emptyTitle">记忆本还空着</h3>
+          <p id="emptyText">从第一件值得记住的小事开始吧。<br>主人可以在同游客厅对 DeepSeek／大肥鱼／千问说：<q>请记住……</q></p>
+          <button type="button" class="paper-btn" id="emptyAddBtn">写下第一条记忆</button>
+        </div>
+        <div class="load-error" id="loadError" role="alert" hidden>
+          <strong>记忆服务现在没有回应。</strong>
+          <p id="loadErrorText">原有聊天不会受影响。请确认同游已经启动，然后刷新这一页。</p>
+          <button type="button" class="paper-btn" id="retryBtn">再试一次</button>
+        </div>
+
+        <aside class="recent-card" aria-labelledby="recentTitle">
+          <div class="recent-head"><h3 id="recentTitle">记忆本的小动静</h3><span>只有动作和来源，不留聊天原文</span></div>
+          <ol id="auditList" class="audit-list"><li class="audit-empty">还没有动静。</li></ol>
+        </aside>
+      </section>
+    </section>
+
+    <footer class="page-foot"><span>同游 · 共记</span><i></i><span>一本只存在主人电脑里的长期记忆本</span><i></i><span>外部对话 · 同游客厅 · 协作间</span></footer>
+  </main>
+
+  <dialog class="memory-dialog" id="memoryDialog" aria-labelledby="dialogTitle">
+    <form id="memoryForm" novalidate>
+      <header class="dialog-head">
+        <div><p class="mini-title" id="dialogEyebrow">新纸条 · NEW MEMORY</p><h2 id="dialogTitle">添一条记忆</h2></div>
+        <button type="button" class="close-btn" id="closeDialogBtn" aria-label="关闭">×</button>
+      </header>
+      <div class="dialog-body">
+        <label class="field-label" for="textInput"><span>要记住什么？</span><small><b id="charCount">0</b> / 280</small></label>
+        <textarea id="textInput" name="text" rows="4" maxlength="280" required placeholder="用一句清楚的话写下来，例如：周末喜欢一起看一部老电影。"></textarea>
+        <p class="field-hint">尽量写成第三人称的事实，如“主人喜欢…”“主人和大肥鱼、千问约定…”。一条只讲一件事；别写密码等秘密。</p>
+
+        <fieldset class="field-group"><legend>这是哪一类？</legend><div class="kind-choices" id="kindChoices"></div></fieldset>
+
+        <div class="two-col">
+          <div class="field-group"><label class="field-label" for="importanceInput"><span>有多重要？</span><small id="importanceWord">值得记住 · 日常相关时会想起</small></label>
+            <input type="range" id="importanceInput" name="importance" min="1" max="5" step="1" value="3" list="importanceTicks">
+            <div class="range-words" aria-hidden="true"><span>随手一提</span><span>值得记住</span><span>核心</span></div>
+          </div>
+          <div class="field-group"><label class="field-label" for="tagsInput"><span>标签 <small>可选，用逗号分开</small></span></label><input type="text" id="tagsInput" name="tags" maxlength="120" placeholder="饮食, 水果, 偏好" autocomplete="off"><p class="field-hint">最多 8 个，每个不超过 16 个字。</p></div>
+        </div>
+
+        <label class="pin-check" for="pinnedInput"><input type="checkbox" id="pinnedInput" name="pinned"><span class="pin-box" aria-hidden="true">★</span><span><strong>置顶这条记忆</strong><small>置顶或重要度为 5 的“核心记忆”，每次聊天都会带上（会占用一点提示长度）。</small></span></label>
+      </div>
+      <footer class="dialog-foot">
+        <p id="formError" role="alert" hidden></p>
+        <div class="dialog-buttons"><button type="button" class="quiet-btn" id="cancelDialogBtn">先不写</button><button type="submit" class="primary-btn" id="saveBtn">收进记忆本 <span aria-hidden="true">→</span></button></div>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+  <script src="/memory.js" defer></script>
+</body>
+</html>

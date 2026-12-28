@@ -1,0 +1,12 @@
+{
+  "name": "同游 · 我们的小屋",
+  "short_name": "同游",
+  "description": "你、DeepSeek 和大肥鱼的共享小屋，只住在这台电脑上。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4eee3",
+  "theme_color": "#153f3b",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

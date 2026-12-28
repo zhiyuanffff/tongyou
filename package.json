@@ -1,0 +1,20 @@
+{
+  "name": "tongyou-little-room",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "同游：一台只在本机运行的共享小屋，屋主与三位 AI 居民（DeepSeek、大肥鱼、千问）聊天、协作、共用长期记忆",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "serve": "node server.mjs",
+    "stop": "node scripts/stop.mjs",
+    "check": "node --check server.mjs && node --check scripts/start.mjs && node --check scripts/stop.mjs && node --check memory/core.mjs && node --check memory/server.mjs && node --check public/app.js && node --check public/collab.js && node --check public/memory.js && node --check agent/memory-client.mjs && node --check agent/resident-memory.mjs && node --check agent/qwen-api.mjs && node --check agent/qwen-worker.mjs && node --check agent/dsh-worker.mjs && node --check agent/dafeiyu-worker.mjs && node --check collab/service.mjs && node --check collab/client.mjs && node --check collab/cli.mjs && node --check collab/qwen-worker.mjs && node --check collab/deepseek-worker.mjs && node --check collab/dafeiyu-worker.mjs && node --check collab/selftest.mjs && node --check scripts/api-test.mjs",
+    "test": "npm run test:memory",
+    "test:memory": "node memory/selftest.mjs && node memory/client-selftest.mjs",
+    "test:collab": "node collab/selftest.mjs"
+  }
+}
