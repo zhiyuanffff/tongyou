@@ -23,7 +23,8 @@ async function alive() {
 function commandLineOf(pid) {
   if (!Number.isInteger(pid) || pid <= 0) return '';
   try {
-    const script = `$p = Get-CimInstance Win32_Process -Filter 'ProcessId=${pid}' -ErrorAction SilentlyContinue; if ($p) { $p.CommandLine }`;
+    // Force UTF-8 for redirected PowerShell output so paths with Chinese characters survive the trip.
+    const script = `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $p = Get-CimInstance Win32_Process -Filter 'ProcessId=${pid}' -ErrorAction SilentlyContinue; if ($p) { $p.CommandLine }`;
     return execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], {
       encoding: 'utf8', windowsHide: true, timeout: 5000,
     }).trim();
